@@ -237,21 +237,21 @@ lab_sequencing_timeliness$data <- add_seq_lab_who_region(lab_sequencing_timeline
 # Summary Tables ----
 
 #uses the functions from create_summary_tables.R
-afp_cases_summary <- create_summary_tables_monthly(afp_cases_reported$data,"01. AFP Cases Reported","place.admin.0","Below Target","Incomplete Data", latest_month = end_date)
-afp_neg_samples_summary <- create_summary_tables_monthly(afp_neg_samples$data,"06. Negative Sample Timeliness","country","Below Target","Incomplete Data", latest_month = lab_end_date)
-afp_stool_timeliness_summary <- create_summary_tables_monthly(afp_timely_stool$data,"07. Stool Shipment Timeliness","country","Below Target","Incomplete Data", latest_month = lab_end_date)
-afp_inad_cases_summary <- create_summary_tables_monthly(afp_inadequate_cases$data,"08. Inadequate Cases","place.admin.0","Below Target","Incomplete Data", latest_month = end_date)
+afp_cases_summary <- create_summary_tables_monthly(afp_cases_reported$data,"MF1. Number of AFP Cases Reported","place.admin.0","Below Target","Incomplete Data", latest_month = end_date)
+afp_neg_samples_summary <- create_summary_tables_monthly(afp_neg_samples$data,"MF6. Timeliness of Negative AFP Samples","country","Below Target","Incomplete Data", latest_month = lab_end_date)
+afp_stool_timeliness_summary <- create_summary_tables_monthly(afp_timely_stool$data,"MF7. Timeliness of Stool Shipment","country","Below Target","Incomplete Data", latest_month = lab_end_date)
+afp_inad_cases_summary <- create_summary_tables_monthly(afp_inadequate_cases$data,"MF8. Number of Inadequate Cases","place.admin.0","Below Target","Incomplete Data", latest_month = end_date)
 
-es_prop_active_sites_summary <- create_summary_tables_monthly(es_prop_active_sites_collections$data,"09. Proportion of Active ES Sites with Monthly Collections","country","Below Target","No Current Active ES", latest_month = end_date)
-es_num_active_sites_summary <- create_summary_tables_monthly(es_active_sites$data,"10. Number of Active ES Sites","country","Below Target","No Current Active ES", latest_month = end_date)
-es_timely_shipment_summary <- create_summary_tables_monthly(es_timely_shipment$data,"11. Timeliness of ES Shipment", "country", "Below Target","Incomplete Data", latest_month = end_date)
+es_prop_active_sites_summary <- create_summary_tables_monthly(es_prop_active_sites_collections$data,"MF9. Proportion of Active ES Sites with Monthly Collections","country","Below Target","No Current Active ES", latest_month = end_date)
+es_num_active_sites_summary <- create_summary_tables_monthly(es_active_sites$data,"MF10. Number of Active ES Sites","country","Below Target","No Current Active ES", latest_month = end_date)
+es_timely_shipment_summary <- create_summary_tables_monthly(es_timely_shipment$data,"MF11. Timeliness of ES Shipment", "country", "Below Target","Incomplete Data", latest_month = end_date)
 
-afp_prop_60_summary <- create_summary_table_quarterly(afp_prop_60$data, "02. Proportion 60-Day Follow-Up Completed", "ctry", "period", "Off Target", "Incomplete Data")
-afp_timely_wpvvdpv_summary <- create_summary_table_quarterly(afp_wpv_vdpv_timeliness$data, "05. Timeliness of AFP WPV/VDPV Detection", "ctry", "current_period", "Below Target", "Incomplete Data")
-es_wpvvdpv_timeliness_summary <- create_summary_table_quarterly(es_wpv_vdpv_timeliness$data, "12. Timeliness of ES WPV/VDPV Notification", "country", "current_period", "Below Target","Incomplete Data")
+afp_prop_60_summary <- create_summary_table_quarterly(afp_prop_60$data, "MF2. Proportion 60-Day Follow-Up Completed", "ctry", "period", "Off Target", "Incomplete Data")
+afp_timely_wpvvdpv_summary <- create_summary_table_quarterly(afp_wpv_vdpv_timeliness$data, "MF5. Timeliness of AFP WPV/VDPV Detection", "ctry", "current_period", "Below Target", "Incomplete Data")
+es_wpvvdpv_timeliness_summary <- create_summary_table_quarterly(es_wpv_vdpv_timeliness$data, "MF12. Timeliness of ES WPV/VDPV Notification", "country", "current_period", "Below Target","Incomplete Data")
 
-afp_prop_inad_unclassified_summary<-create_summary_table(afp_prop_inad_classified$data, "03. Proportion Inadequate Cases Unclassified", "ctry","Off Target","Incomplete Data", "prop_unclassified")
-afp_prop_lab_pending_summary<-create_summary_table(afp_prop_lab_pending$data, "04. Proportion Lab Pending", "ctry", "Off Target", "Incomplete Data", "prop_lab_pending")
+afp_prop_inad_unclassified_summary<-create_summary_table(afp_prop_inad_classified$data, "MF3. Proportion Inadequate Cases Unclassified", "ctry","Off Target","Incomplete Data", "prop_unclassified")
+afp_prop_lab_pending_summary<-create_summary_table(afp_prop_lab_pending$data, "MF4. Proportion Lab Pending", "ctry", "Off Target", "Incomplete Data", "prop_lab_pending")
 
 #smush them together
 region_table <- dplyr::bind_rows(afp_cases_summary$region_table,
@@ -290,12 +290,12 @@ country_table_noperiod <- dplyr::bind_rows(afp_prop_inad_unclassified_summary$co
                                          afp_prop_lab_pending_summary$country_table)
 
 #lab tables:
-lab_virus_isolation_timeliness_summary <- create_summary_tables_monthly(lab_virus_isolation_timeliness$data, "13. Timeliness of Virus Isolation", "culture.itd.lab", "Below Target","No current virus isolation data", latest_month = lab_end_date)
-lab_workload_summary <- create_summary_tables_monthly(lab_workload$data, "16. Lab Workload", "culture.itd.lab", "Below Target","Incomplete Data", latest_month = lab_end_date)
+lab_virus_isolation_timeliness_summary <- create_summary_tables_monthly(lab_virus_isolation_timeliness$data, "MF13. Timeliness of Virus Isolation", "culture.itd.lab", "Below Target","No current virus isolation data", latest_month = lab_end_date)
+lab_workload_summary <- create_summary_tables_monthly(lab_workload$data, "MF16. Lab Workload", "culture.itd.lab", "Below Target","Incomplete Data", latest_month = lab_end_date)
 
-lab_itd_timeliness_summary <- create_summary_table_quarterly(lab_virus_ITD_results_timeliness$data, "14. Timeliness of ITD results", "culture.itd.lab", "current_period", "Below Target", c("No prior ITD samples", "No current ITD samples"))
-lab_ship_timeliness_summary <- create_summary_table_quarterly(lab_sequencing_shipment_timeliness$data, "15. Timeliness of Shipment for Sequencing", "culture.itd.lab", "current_period", "Below Target", c("No current shipment for sequencing samples", "No shipment for sequencing samples", "No prior shipment for sequencing samples"))
-lab_seq_timeliness_summary <- create_summary_table_quarterly(lab_sequencing_timeliness$data, "17. Timeliness of Sequencing Results", "seq.lab", "current_period", "Below Target", "No current sequenced samples")
+lab_itd_timeliness_summary <- create_summary_table_quarterly(lab_virus_ITD_results_timeliness$data, "MF14. Timeliness of ITD Results", "culture.itd.lab", "current_period", "Below Target", c("No prior ITD samples", "No current ITD samples"))
+lab_ship_timeliness_summary <- create_summary_table_quarterly(lab_sequencing_shipment_timeliness$data, "MF15. Timeliness of Shipment for Sequencing", "culture.itd.lab", "current_period", "Below Target", c("No current shipment for sequencing samples", "No shipment for sequencing samples", "No prior shipment for sequencing samples"))
+lab_seq_timeliness_summary <- create_summary_table_quarterly(lab_sequencing_timeliness$data, "MF17. Timeliness of Sequencing Results", "seq.lab", "current_period", "Below Target", "No current sequenced samples")
 
 lab_region_table <- dplyr::bind_rows(lab_virus_isolation_timeliness_summary$region_table,
                                    lab_workload_summary$region_table,
@@ -316,34 +316,34 @@ lab_country_table_quarterly <- dplyr::bind_rows(lab_itd_timeliness_summary$count
 # Visuals ---
 
 # build each indicator's plot data
-afp_cases_plot <- make_monthly_plot_data(afp_cases_reported$data, "place.admin.0", "current_period_counts", "prior_3yr_median", "01. Number of AFP Cases")
-afp_negdet_plot <- make_monthly_plot_data(afp_neg_samples$data, "country", "current_median_days", "prior_median_days", "06. Negative Sample Timeliness - Median days")
-afp_stoolship_plot <- make_monthly_plot_data(afp_timely_stool$data, "country", "current_median_days", "prior_median_days", "07. Stool Shipment Timeliness - Median days")
-afp_inad_plot <- make_monthly_plot_data(afp_inadequate_cases$data, "place.admin.0", "current_period_counts", "prior_3yr_median", "08. Number of Inadequate Cases")
-es_prop_active_plot <- make_monthly_plot_data(es_prop_active_sites_collections$data, "country", "prop_sites_with_1_collection", flag_label = "09. Proportion of ES sites with active collection", threshold = 80)
-num_es_plot <- make_monthly_plot_data(es_active_sites$data, "country", "current_active_sites", "prior_active_sites", "10. Number of ES sites with active collection")
-es_ship_plot <- make_monthly_plot_data(es_timely_shipment$data, "country", "current_median_days", "prior_median_days", "11. Timeliness of ES Shipment - Median days")
+afp_cases_plot <- make_monthly_plot_data(afp_cases_reported$data, "place.admin.0", "current_period_counts", "prior_3yr_median", "MF1. Number of AFP Cases")
+afp_negdet_plot <- make_monthly_plot_data(afp_neg_samples$data, "country", "current_median_days", "prior_median_days", "MF6. Timeliness of Negative AFP Samples - Median days")
+afp_stoolship_plot <- make_monthly_plot_data(afp_timely_stool$data, "country", "current_median_days", "prior_median_days", "MF7. Timeliness of Stool Shipment - Median days")
+afp_inad_plot <- make_monthly_plot_data(afp_inadequate_cases$data, "place.admin.0", "current_period_counts", "prior_3yr_median", "MF8. Number of Inadequate Cases")
+es_prop_active_plot <- make_monthly_plot_data(es_prop_active_sites_collections$data, "country", "prop_sites_with_1_collection", flag_label = "MF9. Proportion of Active ES Sites with Monthly Collections", threshold = 80)
+num_es_plot <- make_monthly_plot_data(es_active_sites$data, "country", "current_active_sites", "prior_active_sites", "MF10. Number of Active ES Sites")
+es_ship_plot <- make_monthly_plot_data(es_timely_shipment$data, "country", "current_median_days", "prior_median_days", "MF11. Timeliness of ES Shipment - Median days")
 
 #stack all monthly indicator data into a long data so they can be visualized on the same plot
 plotdata_m <- dplyr::bind_rows(afp_cases_plot, afp_negdet_plot, afp_stoolship_plot, afp_inad_plot, es_prop_active_plot, num_es_plot, es_ship_plot)
 
 # lab monthly data
-lab_isolat_plot<-make_monthly_plot_data(lab_virus_isolation_timeliness$data, "culture.itd.lab", "current_median_days", "prior_3yr_median_days", "13. Timeliness of Virus Isolation - Median days")
-lab_workload_plot<-make_monthly_plot_data(lab_workload$data, "culture.itd.lab", "current_n", "prior_3yr_median", "16. Lab Workload - number of samples")
+lab_isolat_plot<-make_monthly_plot_data(lab_virus_isolation_timeliness$data, "culture.itd.lab", "current_median_days", "prior_3yr_median_days", "MF13. Timeliness of Virus Isolation - Median days")
+lab_workload_plot<-make_monthly_plot_data(lab_workload$data, "culture.itd.lab", "current_n", "prior_3yr_median", "MF16. Lab Workload - number of samples")
 
 plotdata_m_lab <- dplyr::bind_rows(lab_isolat_plot, lab_workload_plot) |>
   dplyr::rename(Lab = Country)
 
 # afp/es indicators that have a "window" comparison (e.g., current quarter v previous quarter)
-afp_wpv_vdpv_timeliness_plot <- make_window_plot_data(afp_wpv_vdpv_timeliness$data, "ctry", "Country", "05. Timeliness of AFP WPV/VDPV Detection")
-es_wpv_vdpv_timeliness_plot <- make_window_plot_data(es_wpv_vdpv_timeliness$data, "country", "Country", "12. Timeliness of ES WPV/VDPV Detection")
+afp_wpv_vdpv_timeliness_plot <- make_window_plot_data(afp_wpv_vdpv_timeliness$data, "ctry", "Country", "MF5. Timeliness of AFP WPV/VDPV Detection")
+es_wpv_vdpv_timeliness_plot <- make_window_plot_data(es_wpv_vdpv_timeliness$data, "country", "Country", "MF12. Timeliness of ES WPV/VDPV Notification")
 plotdata_q <- dplyr::bind_rows(afp_wpv_vdpv_timeliness_plot,es_wpv_vdpv_timeliness_plot)
 
 
 # lab indicators that have a "window" comparison (e.g., current quarter v previous quarter)
-lab_ITD_timeliness_plot <- make_window_plot_data(lab_virus_ITD_results_timeliness$data, "culture.itd.lab", "Lab", "14. Timeliness of ITD results")
-lab_seq_ship_plot <- make_window_plot_data(lab_sequencing_shipment_timeliness$data, "culture.itd.lab", "Lab", "15. Timeliness of Shipment for Sequencing")
-lab_seq_plot <- make_window_plot_data(lab_sequencing_timeliness$data, "seq.lab", "Lab", "17. Timeliness of Sequencing Results")
+lab_ITD_timeliness_plot <- make_window_plot_data(lab_virus_ITD_results_timeliness$data, "culture.itd.lab", "Lab", "MF14. Timeliness of ITD Results")
+lab_seq_ship_plot <- make_window_plot_data(lab_sequencing_shipment_timeliness$data, "culture.itd.lab", "Lab", "MF15. Timeliness of Shipment for Sequencing")
+lab_seq_plot <- make_window_plot_data(lab_sequencing_timeliness$data, "seq.lab", "Lab", "MF17. Timeliness of Sequencing Results")
 
 plotdata_lab_q <- bind_rows(lab_ITD_timeliness_plot, lab_seq_ship_plot, lab_seq_plot)
 
@@ -352,7 +352,7 @@ plotdata_lab_q <- bind_rows(lab_ITD_timeliness_plot, lab_seq_ship_plot, lab_seq_
 afp_prop_60_plot <- afp_prop_60$data |>
   dplyr::select(period, ctry, prop_60day) |>
   dplyr::rename(Country = ctry) |>
-  dplyr::mutate(Flag = "02. Proportion 60-Day Follow Up Completed",
+  dplyr::mutate(Flag = "MF2. Proportion 60-Day Follow-Up Completed",
                 Threshold = 50,
                 is_missing = is.na(prop_60day),
                 value = dplyr::if_else(is_missing, 0, prop_60day)) |>
@@ -362,7 +362,7 @@ afp_prop_60_plot <- afp_prop_60$data |>
 afp_prop_inad_plot <- afp_prop_inad_classified$data |>
   dplyr::select(ctry, prop_unclassified) |>
   dplyr::rename(Country = ctry) |>
-  dplyr::mutate(Flag = "03. Proportion Inadequate Cases Unclassified",
+  dplyr::mutate(Flag = "MF3. Proportion Inadequate Cases Unclassified",
                 Threshold = 30,
                 is_missing = is.na(prop_unclassified),
                 value = dplyr::if_else(is_missing, 0, prop_unclassified),
@@ -376,7 +376,7 @@ afp_prop_inad_plot <- afp_prop_inad_classified$data |>
 afp_prop_lab_plot <- afp_prop_lab_pending$data |>
   dplyr::select(ctry, prop_lab_pending) |>
   dplyr::rename(Country = ctry) |>
-  dplyr::mutate(Flag = "04. Proportion Lab Pending",
+  dplyr::mutate(Flag = "MF4. Proportion Lab Pending",
                 Threshold = 10,
                 is_missing = is.na(prop_lab_pending),
                 value = dplyr::if_else(is_missing, 0, prop_lab_pending),
