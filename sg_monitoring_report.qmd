@@ -360,17 +360,17 @@ datatable(
 <b>Monthly Flags</b>
 
 Flags that use a previous 3-year median as the reference period:  
-AFP Cases Reported  
-Number of Inadequate Cases  
+MF1. Number of AFP Cases Reported  
+MF8. Number of Inadequate Cases  
 
 Flags that use the prior year as the reference period: 
-Timeliness of Detection of Negative AFP Samples  
-Timeliness of Stool Shipment  
-Number of Active ES Sites  
-Timeliness of ES Shipment  
+MF6. Timeliness of Negative AFP Samples  
+MF7. Timeliness of Stool Shipment  
+MF10. Number of Active ES Sites  
+MF11. Timeliness of ES Shipment  
 
 Flags that use a pre-established threshold:  
-Proportion of Active ES Sites with Monthly Collections  
+MF9. Proportion of Active ES Sites with Monthly Collections  
 
 See flag-specific tabs for full definitions.
 
@@ -725,8 +725,8 @@ datatable(
 <b>Monthly Flags</b>
 
 Flags that use a previous 3-year median as the reference period:  
-Timeliness of Virus Isolation  
-Lab Workload  
+MF13. Timeliness of Virus Isolation  
+MF16. Lab Workload  
 
 See flag-specific tabs for full definitions.
 
@@ -851,7 +851,7 @@ plot_ly(plotdata_lab_q, colors = c("lightsteelblue","steelblue")) |>
 
 ::: panel-tabset
 
-### Number of AFP Cases Reported
+### MF1. Number of AFP Cases Reported
 
 **Definition:** `r afp_cases_reported$metadata$definition`  
 **Period of focus:** `r afp_cases_reported$metadata$current_period_label`  
@@ -876,7 +876,7 @@ afp_cases_reported$data |>
   make_sortable_month_col()
 ```
 
-### Proportion 60-Day Follow-Up Completed
+### MF2. Proportion 60-Day Follow-Up Completed
 
 **Definition:** `r afp_prop_60$metadata$definition`  
 **Period of focus:** `r afp_prop_60$metadata$recent_period_label`  
@@ -911,7 +911,7 @@ datatable(
 )
 ```
 
-### Proportion Inadequate Cases Unclassified
+### MF3. Proportion Inadequate Cases Unclassified
 
 **Definition:** `r afp_prop_inad_classified$metadata$definition`  
 **Eligibility:** `r afp_prop_inad_classified$metadata$eligibility_note`  
@@ -943,7 +943,7 @@ datatable(
 )
 ```
 
-### Proportion Lab Pending
+### MF4. Proportion Lab Pending
 
 **Definition:** `r afp_prop_lab_pending$metadata$definition`  
 **Eligibility:** `r afp_prop_lab_pending$metadata$eligibility_note`  
@@ -975,7 +975,7 @@ datatable(
 )
 ```
 
-### Timeliness of AFP WPV/VDPV Detection
+### MF5. Timeliness of AFP WPV/VDPV Detection
 
 **Definition:** `r afp_wpv_vdpv_timeliness$metadata$definition`  
 **Period of focus:** `r afp_wpv_vdpv_timeliness$metadata$recent_period_label`  
@@ -1016,7 +1016,7 @@ datatable(
 )
 ```
 
-### Timeliness of Detection of Negative AFP Samples
+### MF6. Timeliness of Negative AFP Samples
 
 **Definition:** `r afp_neg_samples$metadata$definition`  
 **Period of focus:** `r afp_neg_samples$metadata$current_period_label`  
@@ -1046,7 +1046,7 @@ datatable(
   make_sortable_month_col()
 ```
 
-### Timeliness of Stool Shipment
+### MF7. Timeliness of Stool Shipment
 
 **Definition:** `r afp_timely_stool$metadata$definition`  
 **Period of focus:** `r afp_timely_stool$metadata$current_period_label`  
@@ -1078,7 +1078,7 @@ afp_timely_stool$data |>
 ```
 
 
-### Number of Inadequate Cases
+### MF8. Number of Inadequate Cases
 
 **Definition:**  `r afp_inadequate_cases$metadata$definition`  
 **Period of focus:** `r afp_inadequate_cases$metadata$current_period_label`  
@@ -1112,7 +1112,7 @@ afp_inadequate_cases$data |>
 ::: panel-tabset
 
 
-### Proportion of Active ES Sites with Monthly Collections
+### MF9. Proportion of Active ES Sites with Monthly Collections
 
 **Definition:** `r es_prop_active_sites_collections$metadata$definition`  
 **Period of focus:** `r es_prop_active_sites_collections$metadata$current_period_label`  
@@ -1137,7 +1137,7 @@ afp_inadequate_cases$data |>
 
 ```
 
-### Number of Active ES Sites
+### MF10. Number of Active ES Sites
 
 **Definition:** `r es_active_sites$metadata$definition`  
 **Period of focus:** `r es_active_sites$metadata$current_period_label`  
@@ -1163,7 +1163,7 @@ afp_inadequate_cases$data |>
 
 ```
 
-### Timeliness of ES Shipment
+### MF11. Timeliness of ES Shipment
 
 **Definition:** `r es_timely_shipment$metadata$definition`  
 **Period of focus:** `r es_timely_shipment$metadata$current_period_label`  
@@ -1191,7 +1191,7 @@ afp_inadequate_cases$data |>
   
 ```
 
-### Timeliness of ES WPV/VDPV Notification
+### MF12. Timeliness of ES WPV/VDPV Notification
 
 **Definition:** `r es_wpv_vdpv_timeliness$metadata$definition`  
 **Period of focus:** `r es_wpv_vdpv_timeliness$metadata$recent_period_label`  
@@ -1236,7 +1236,7 @@ datatable(
 
 ::: panel-tabset
 
-### Timeliness of Virus Isolation
+### MF13. Timeliness of Virus Isolation
 
 **Definition:** `r lab_virus_isolation_timeliness$metadata$definition`  
 **Period of focus:** `r lab_virus_isolation_timeliness$metadata$current_period_label`  
@@ -1258,7 +1258,7 @@ datatable(
       `Current #`            = current_n,
       `Current Median (days)`   = current_median_days,
       `Prior 3yr #`          = prior_3yr_n,
-      `Prior 3yr Median (days)` = prior_3yr_median_days,
+      `Prior 3 Year Median` = prior_3yr_median_days,
       `Yrs w/ Data`          = prior_yrs_w_data,
       `% Change`             = perc_change,
       Flag                   = flag
@@ -1267,7 +1267,7 @@ datatable(
 
 ```
 
-### Timeliness of ITD results
+### MF14. Timeliness of ITD Results
 
 **Definition:** `r lab_virus_ITD_results_timeliness$metadata$definition`  
 **Period of focus:** `r lab_virus_ITD_results_timeliness$metadata$recent_period_label`  
@@ -1310,7 +1310,7 @@ datatable(
 ```
 
 
-### Timeliness of Shipment for Sequencing
+### MF15. Timeliness of Shipment for Sequencing
 
 **Definition:** `r lab_sequencing_shipment_timeliness$metadata$definition`  
 **Period of focus:** `r lab_sequencing_shipment_timeliness$metadata$recent_period_label`  
@@ -1352,7 +1352,7 @@ datatable(
 )
 ```
 
-### Lab Workload
+### MF16. Lab Workload
 
 **Definition:** `r lab_workload$metadata$definition`  
 **Period of focus:** `r lab_workload$metadata$current_period_label`  
@@ -1371,7 +1371,7 @@ datatable(
       Region = whoregion,
       Month                  = month_label,
       `Current #`            = current_n,
-      `Prior 3yr Median (days)` = prior_3yr_median,
+      `Prior 3 Year Median` = prior_3yr_median,
       `Yrs w/ Data`          = prior_yrs_w_data,
       `% Change`             = perc_change,
       Flag                   = flag
@@ -1381,7 +1381,7 @@ datatable(
 ```
 
 
-### Timeliness of Sequencing Results
+### MF17. Timeliness of Sequencing Results
 
 **Definition:** `r lab_sequencing_timeliness$metadata$definition`  
 **Period of focus:** `r lab_sequencing_timeliness$metadata$recent_period_label`  
@@ -1470,35 +1470,35 @@ function filter_default() {
     document.getElementById("region-table").getElementsByClassName("selectized")[0].selectize.setValue("AFRO");
     
     document.getElementById("country-table-m-region").getElementsByClassName("selectized")[0].selectize.setValue("AFRO");
-    document.getElementById("country-table-m-flag").getElementsByClassName("selectized")[0].selectize.setValue("01. AFP Cases Reported");
+    document.getElementById("country-table-m-flag").getElementsByClassName("selectized")[0].selectize.setValue("MF1. Number of AFP Cases Reported");
     document.getElementById("country-table-m-lab-region").getElementsByClassName("selectized")[0].selectize.setValue("AFRO");
-    document.getElementById("country-table-m-lab-flag").getElementsByClassName("selectized")[0].selectize.setValue("06. Negative Sample Timeliness");
+    document.getElementById("country-table-m-lab-flag").getElementsByClassName("selectized")[0].selectize.setValue("MF6. Timeliness of Negative AFP Samples");
     document.getElementById("country-table-q-region").getElementsByClassName("selectized")[0].selectize.setValue("AFRO");
-    document.getElementById("country-table-q-flag").getElementsByClassName("selectized")[0].selectize.setValue("02. Proportion 60-Day Follow-Up Completed");
+    document.getElementById("country-table-q-flag").getElementsByClassName("selectized")[0].selectize.setValue("MF2. Proportion 60-Day Follow-Up Completed");
     document.getElementById("country-table-n-region").getElementsByClassName("selectized")[0].selectize.setValue("AFRO");
-    document.getElementById("country-table-n-flag").getElementsByClassName("selectized")[0].selectize.setValue("03. Proportion Inadequate Cases Unclassified");
+    document.getElementById("country-table-n-flag").getElementsByClassName("selectized")[0].selectize.setValue("MF3. Proportion Inadequate Cases Unclassified");
     
     document.getElementById("country-plot-m-country").getElementsByClassName("selectized")[0].selectize.setValue("AFGHANISTAN");
-    document.getElementById("country-plot-m-flag").getElementsByClassName("selectized")[0].selectize.setValue("01. Number of AFP Cases");
+    document.getElementById("country-plot-m-flag").getElementsByClassName("selectized")[0].selectize.setValue("MF1. Number of AFP Cases");
 
   document.getElementById("country-plot-q-country-1").getElementsByClassName("selectized")[0].selectize.setValue("AFGHANISTAN");
-  document.getElementById("country-plot-q-flag-1").getElementsByClassName("selectized")[0].selectize.setValue("02. Proportion 60-Day Follow Up Completed");
+  document.getElementById("country-plot-q-flag-1").getElementsByClassName("selectized")[0].selectize.setValue("MF2. Proportion 60-Day Follow-Up Completed");
   
   document.getElementById("country-plot-q-country-2").getElementsByClassName("selectized")[0].selectize.setValue("AFGHANISTAN");
-  document.getElementById("country-plot-q-flag-2").getElementsByClassName("selectized")[0].selectize.setValue("05. Timeliness of AFP WPV/VDPV Detection");
+  document.getElementById("country-plot-q-flag-2").getElementsByClassName("selectized")[0].selectize.setValue("MF5. Timeliness of AFP WPV/VDPV Detection");
   
     document.getElementById("lab-region-table").getElementsByClassName("selectized")[0].selectize.setValue("AFRO");
     
     document.getElementById("lab-country-table-m-region").getElementsByClassName("selectized")[0].selectize.setValue("AFRO");
-    document.getElementById("lab-country-table-m-flag").getElementsByClassName("selectized")[0].selectize.setValue("13. Timeliness of Virus Isolation");
+    document.getElementById("lab-country-table-m-flag").getElementsByClassName("selectized")[0].selectize.setValue("MF13. Timeliness of Virus Isolation");
     document.getElementById("lab-country-table-q-region").getElementsByClassName("selectized")[0].selectize.setValue("AFRO");
-    document.getElementById("lab-country-table-q-flag").getElementsByClassName("selectized")[0].selectize.setValue("14. Timeliness of ITD results");
+    document.getElementById("lab-country-table-q-flag").getElementsByClassName("selectized")[0].selectize.setValue("MF14. Timeliness of ITD Results");
     
     document.getElementById("lab-country-plot-m-country").getElementsByClassName("selectized")[0].selectize.setValue("NICD-South Africa");
-    document.getElementById("lab-country-plot-m-flag").getElementsByClassName("selectized")[0].selectize.setValue("13. Timeliness of Virus Isolation - Median days");
+    document.getElementById("lab-country-plot-m-flag").getElementsByClassName("selectized")[0].selectize.setValue("MF13. Timeliness of Virus Isolation - Median days");
     
   document.getElementById("lab-country-plot-q-country").getElementsByClassName("selectized")[0].selectize.setValue("NICD-South Africa");
-  document.getElementById("lab-country-plot-q-flag").getElementsByClassName("selectized")[0].selectize.setValue("14. Timeliness of ITD results");
+  document.getElementById("lab-country-plot-q-flag").getElementsByClassName("selectized")[0].selectize.setValue("MF14. Timeliness of ITD Results");
     
 }
 function waitForSelectize(callback, maxTries = 50) {
